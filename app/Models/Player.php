@@ -3,7 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-// #[Table(timestamps: false)]
+use Illuminate\Database\Eloquent\Attributes\Table;
+#[Table(timestamps: false)]
 class Player extends Model
 {
     //

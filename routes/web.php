@@ -3,6 +3,7 @@
 use App\Livewire\Food;
 use App\Livewire\Goals;
 use App\Livewire\Player;
+use App\Livewire\PlayerList;
 use App\Livewire\Test;
 use App\Livewire\Task;
 
@@ -16,7 +17,7 @@ Route::get('/', function (){
     Route::get('/goals', Goals::class);
     Route::get('/food', Food::class);
     Route::get('/task', Task::class );
-    Route::get('/player', Player::class);
+    Route::get('/player-list', PlayerList::class);
 
     Route::get('/test', Test::class)->name('home'); // also this works fine
 

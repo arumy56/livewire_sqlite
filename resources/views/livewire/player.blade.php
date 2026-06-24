@@ -22,9 +22,12 @@
 
 
 
-        <div><input type="text" wire:model="searchBar" placeholder="search players">
-    <button wire:click="search ">search</button>
-    <button wire:click="$set('searchBar', ''); search()">Clear</button>
+        <div><input type="text" wire:model.live="searchBar" placeholder="search players">
+
+        <!-- <button wire:click="$refresh">Search</button> -->
+        <!-- <button wire:click="$set('searchBar', ''); $refresh()">Clear</button> -->
+         <button wire:click="$set('searchBar','')"> Clear</button>
+
     </div>
         <label >Enter the players name</label>
         <input type="text" wire:model="name"></div>
@@ -38,8 +41,8 @@
         <ul>
             @foreach ($filterPlayers as $player)
 
-            <li wire:key="player.{{$player['id']}}"> 
-            @if($editingPlayerId === $player['id'])
+            <li wire:key="player.{{$player->id}}"> 
+            @if($editingPlayerId == $player->id)
 
             <input type="text" wire:model="newJerseyNo">
             <button wire:click="save">Save</button>
@@ -52,20 +55,20 @@
 
             @else
 
-                {{$player['name']}} {{ $player['jerseyno']}}
+                {{$player->name}} {{ $player->jersey_no}}
 
-                <button wire:click="update('{{$player['id']}}')">Edit</button>
-                <button wire:click="completedPlayer('{{$player['id']}}')">
+                <button wire:click="update('{{$player->id}}')">Edit</button>
+                <button wire:click="completedPlayer('{{$player->id}}')">
                      
                     <!-- {{$player['done'] ? 'Undo': 'Complete'}} -->
-                    @if($player['done'])
+                    @if($player->done)
                      Not signed
                      @else
                       Signed
                       @endif
                 </button>
 
-                <button wire:click="deletePlayer('{{$player['id']}}')">
+                <button wire:click="deletePlayer('{{$player->id}}')">
                     Delete
                 </button>
                 @endif
